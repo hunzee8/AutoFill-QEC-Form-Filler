@@ -97,7 +97,7 @@ function injectEvaluationScript(action, grade) {
     // Open-ended answers: required, 100 characters maximum
     document.querySelector("#ctl00_ContentPlaceHolder2_q14").value = "Explains concepts clearly and is well prepared for class.";
     document.querySelector("#ctl00_ContentPlaceHolder2_q15").value = "Could include more real-world examples and class discussion.";
-    document.querySelector("#ctl00_ContentPlaceHolder2_q16").value = option <= 2 ? "Yes" : "Maybe";
+    document.querySelector("#ctl00_ContentPlaceHolder2_q16").value = option <= 2 ? "Maybe" : "No";
     document.querySelector("#ctl00_ContentPlaceHolder2_btnSave").click();
   }
 
