@@ -59,24 +59,36 @@ function injectEvaluationScript(action, grade) {
     document.querySelector("#ctl00_ContentPlaceHolder2_btnSave").click();
   }
 
-  function TeacherEvaluation(option) {
-    const teacher = document.querySelector("#ctl00_ContentPlaceHolder2_ddlTeacher");
-    const course = document.querySelector("#ctl00_ContentPlaceHolder2_ddlCourse");
+  async function TeacherEvaluation(option) {
+    // Look elements up again each time: the page replaces them when it updates
+    const get = (id) => document.querySelector("#ctl00_ContentPlaceHolder2_" + id);
+    const teacher = get("ddlTeacher");
     // Only the "---Select---" placeholder left
     if (teacher.length <= 1) {
       console.log("Completed. Returning to home..");
-      document.querySelector("#ctl00_ContentPlaceHolder2_linkBack").click();
+      get("linkBack").click();
       return;
     }
-    // First click: pick a teacher and let the page load the course. Click again to fill.
-    const courseIndex = Array.from(course.options).findIndex((o) => o.value && !o.text.includes("Select"));
-    if (teacher.selectedIndex === 0 || courseIndex === -1) {
+    // The course option has the same value as the selected teacher
+    const courseLoaded = () =>
+      get("ddlTeacher").selectedIndex > 0 &&
+      Array.from(get("ddlCourse").options).some((o) => o.value === get("ddlTeacher").value);
+
+    if (!courseLoaded()) {
       teacher.options[1].selected = true;
-      // This script can't call the page's __doPostBack, so fire the dropdown's own onchange
+      // Runs the dropdown's own onchange, which updates part of the page without reloading it
       teacher.dispatchEvent(new Event("change", { bubbles: true }));
-      return;
+      for (let tries = 0; tries < 60 && !courseLoaded(); tries++) {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+      if (!courseLoaded()) {
+        alert("The course did not load. Refresh the page and try again.");
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500));
     }
-    course.selectedIndex = courseIndex;
+    get("ddlCourse").value = get("ddlTeacher").value;
+
     const selector = "#ctl00_ContentPlaceHolder2_q{VAR}_{OPTION}";
     for (let i = 1; i <= 13; i++) {
       const curr = selector.replace("{VAR}", i).replace("{OPTION}", option);
