@@ -55,7 +55,7 @@ function injectEvaluationScript(action, grade) {
     // Open-ended answers: required, 100 characters maximum
     document.querySelector("#ctl00_ContentPlaceHolder2_q9").value = "The lectures and practical examples made the topics easy to understand.";
     document.querySelector("#ctl00_ContentPlaceHolder2_q10").value = "More practical examples and practice exercises would be helpful.";
-    document.querySelector("#ctl00_ContentPlaceHolder2_q11").value = option <= 2 ? "Yes" : "Maybe";
+    document.querySelector("#ctl00_ContentPlaceHolder2_q11").value = option <= 2 ? "Maybe" : "No";
     document.querySelector("#ctl00_ContentPlaceHolder2_btnSave").click();
   }
 
@@ -69,11 +69,14 @@ function injectEvaluationScript(action, grade) {
       return;
     }
     // First click: pick a teacher and let the page load the course. Click again to fill.
-    if (teacher.selectedIndex === 0 || course.length === 0) {
+    const courseIndex = Array.from(course.options).findIndex((o) => o.value && !o.text.includes("Select"));
+    if (teacher.selectedIndex === 0 || courseIndex === -1) {
       teacher.options[1].selected = true;
-      setTimeout(() => __doPostBack('ctl00$ContentPlaceHolder2$ddlTeacher', ''), 0);
+      // This script can't call the page's __doPostBack, so fire the dropdown's own onchange
+      teacher.dispatchEvent(new Event("change", { bubbles: true }));
       return;
     }
+    course.selectedIndex = courseIndex;
     const selector = "#ctl00_ContentPlaceHolder2_q{VAR}_{OPTION}";
     for (let i = 1; i <= 13; i++) {
       const curr = selector.replace("{VAR}", i).replace("{OPTION}", option);
