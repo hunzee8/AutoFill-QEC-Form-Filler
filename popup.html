@@ -5,57 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QEC Form Filler</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
-      padding: 10px;
+      width: 300px;
+      margin: 0;
+      padding: 18px 18px 12px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #101014;
+      color: #f2f2f5;
     }
-    .button {
+    header { text-align: center; margin-bottom: 16px; }
+    h1 {
+      margin: 0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 23px;
+      letter-spacing: 1px;
+      color: #b6f23c;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9a9aa8;
+    }
+    fieldset { margin: 0 0 16px; padding: 0; border: 0; }
+    legend { width: 100%; margin-bottom: 8px; padding: 0; text-align: center; font-size: 12px; color: #9a9aa8; }
+    .grades { display: flex; justify-content: center; gap: 12px; }
+    .grades label { position: relative; cursor: pointer; }
+    .grades input { position: absolute; opacity: 0; }
+    .grades span {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 2px solid #34343f;
+      border-radius: 50%;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .grades input:checked + span { border-color: #b6f23c; background: #b6f23c; color: #101014; }
+    .grades input:focus-visible + span, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    button {
       display: block;
-      margin: 10px 0;
-      padding: 10px 20px;
-      background: #086ed0;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      text-align: center;
-    }
-    .button:hover {
-      background: #0656a8;
-    }
-    select {
+      width: 100%;
       margin-bottom: 10px;
-      padding: 5px;
-      font-size: 16px;
+      padding: 10px;
+      border: 1px solid #34343f;
+      border-radius: 999px;
+      background: #1a1a21;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
     }
-    .footer {
-      margin-top: 20px;
-      font-size: 14px;
-      color: #555;
-      text-align: center;
-    }
-    .footer a {
-      color: #086ed0;
-      text-decoration: none;
-    }
-    .footer a:hover {
-      text-decoration: underline;
-    }
+    button:hover { border-color: #b6f23c; color: #b6f23c; }
+    strong { display: block; font-size: 14px; }
+    small { font-size: 11px; color: #9a9aa8; }
+    footer { font-size: 11px; color: #9a9aa8; text-align: center; }
   </style>
 </head>
 <body>
-  <h3>Evaluation Automator</h3>
-  <label for="grade">Select Grade:</label>
-  <select id="grade">
-    <option value="1">A</option>
-    <option value="2" selected>B</option>
-    <option value="3">C</option>
-    <option value="4">D</option>
-  </select>
-  <button class="button" id="courseEvaluation">Course Evaluation</button>
-  <button class="button" id="teacherEvaluation">Teacher Evaluation</button>
-  <button class="button" id="onlineLearningEvaluation">Online Learning Feedback</button>
-  
+  <header>
+    <h1>QEC Form Filler</h1>
+    <p>Air University</p>
+  </header>
+  <main>
+    <fieldset>
+      <legend>Rating to give</legend>
+      <div class="grades">
+      <label><input type="radio" name="grade" value="1"><span>A</span></label>
+      <label><input type="radio" name="grade" value="2" checked><span>B</span></label>
+      <label><input type="radio" name="grade" value="3"><span>C</span></label>
+      <label><input type="radio" name="grade" value="4"><span>D</span></label>
+      </div>
+    </fieldset>
+    <button id="courseEvaluation" type="button">
+      <strong>Course Evaluation</strong>
+      <small>Fills and submits one course</small>
+    </button>
+    <button id="teacherEvaluation" type="button">
+      <strong>Teacher Evaluation</strong>
+      <small>Fills and submits one teacher</small>
+    </button>
+    <button id="onlineLearningEvaluation" type="button">
+      <strong>Online Learning Feedback</strong>
+      <small>Fills and submits one subject</small>
+    </button>
+  </main>
+  <footer>Forms are submitted straight away. By Lanc3r</footer>
+
   <script src="popup.js"></script>
 </body>
 </html>

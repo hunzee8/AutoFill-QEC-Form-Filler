@@ -1,57 +1,63 @@
 # AutoFill-QEC-Form-Filler
 
-A Chrome extension that automates filling out Course, Teacher, and Online Learning evaluation forms for QEC systems. Users can select the grade they want to assign and let the extension handle the rest.
+A Chrome extension that fills and submits the Course, Teacher and Online Learning evaluation forms on the Air University QEC portal (`portals.au.edu.pk`).
 
 ---
 
 ## Features
 
-- Automates Course, Teacher, and Online Learning feedback forms.
-- Allows users to select their preferred grade (`A`, `B`, `C`, or `D`) before submission.
-- Easy to use and efficient.
+- Handles all three feedback forms.
+- One rating (`A`, `B`, `C` or `D`) is applied to every rating question. The default is `B`.
+- Fills the written answers on the Course and Teacher forms.
+- Returns to the QEC home page when a form has nothing left to evaluate.
 
 ---
 
-## How to Install and Use
+## Installation
 
-Follow the steps below to set up and use the extension in your Chrome browser.
+1. Clone the repository:
 
-### 1. Clone the Repository
+   ```bash
+   git clone https://github.com/hunzee8/AutoFill-QEC-Form-Filler.git
+   ```
 
-Use the following command to clone the repository:
+2. Open `chrome://extensions/` in Chrome.
+3. Turn on **Developer mode** (top-right corner).
+4. Click **Load unpacked** and select the cloned folder.
 
-```bash
-git clone https://github.com/hunzee8/AutoFill-QEC-Form-Filler.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd AutoFill-QEC-Form-Filler
-```
-
-### 2. Enable Developer Mode in Chrome
-Open Chrome and navigate to chrome://extensions/.
-Enable Developer mode by toggling the switch in the top-right corner.
-### 3. Load the Extension
-Click on the Load unpacked button.
-Select the folder where you cloned this repository.
-The extension will now appear in your Chrome extensions list.
-### 4. How to Use the Extension
-
-- Navigate to the QEC evaluation form page.  
-- Click on the extension icon in the browser toolbar.  
-- Select the grade (`A`, `B`, `C`, or `D`) using the dropdown menu.  
-- Click on one of the following buttons:  
-  - **Course Evaluation**: Fills and submits the Course Evaluation form.  
-  - **Teacher Evaluation**: Fills and submits the Teacher Evaluation form.  
-  - **Online Learning Feedback**: Fills and submits the Online Learning Feedback form.  
-- The extension will automatically complete the form and submit it.
+After updating the code, click the reload icon on the extension's card.
 
 ---
 
-### Contributing
-Contributions are welcome! Feel free to submit a pull request or open an issue for any improvements or bugs.
+## How to Use
+
+1. Sign in to the portal and open one of the QEC evaluation forms.
+2. Click the extension icon in the toolbar.
+3. Pick a rating.
+4. Click the button that matches the open form.
+
+Each click fills and submits **one** course, teacher or subject. Wait for the page to finish, then click again for the next one.
+
+> The form is submitted immediately, without a chance to review it. Check that the rating and written answers reflect your opinion before you use it.
 
 ---
-### By HUNZ33
+
+## Written Answers
+
+Every course and teacher gets the same text. To change it, edit `popup.js` and keep each answer within 100 characters.
+
+| Form | Question | Answer |
+|---|---|---|
+| Course | What worked best in this course? | The lectures and practical examples made the topics easy to understand. |
+| Course | What specific improvements would you suggest? | More practical examples and practice exercises would be helpful. |
+| Course | Study with the same teacher next semester? | Maybe (A, B) or No (C, D) |
+| Teacher | What are the instructor's key strengths? | Explains concepts clearly and is well prepared for class. |
+| Teacher | What one area of teaching can be improved? | Could include more real-world examples and class discussion. |
+| Teacher | Take another course with this instructor? | Maybe (A, B) or No (C, D) |
+| Online Learning | Comments about instructor | Very Good Teacher |
+
+---
+
+## Contributing
+
+Feel free to submit a pull request or open an issue for improvements or bugs.

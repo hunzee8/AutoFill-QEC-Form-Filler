@@ -5,17 +5,17 @@
 //		231356@students.au.edu.pk
 
 document.getElementById("courseEvaluation").addEventListener("click", () => {
-  const grade = document.getElementById("grade").value;
+  const grade = document.querySelector('input[name="grade"]:checked').value;
   sendMessageToContentScript("CourseEvaluation", grade);
 });
 
 document.getElementById("teacherEvaluation").addEventListener("click", () => {
-  const grade = document.getElementById("grade").value;
+  const grade = document.querySelector('input[name="grade"]:checked').value;
   sendMessageToContentScript("TeacherEvaluation", grade);
 });
 
 document.getElementById("onlineLearningEvaluation").addEventListener("click", () => {
-  const grade = document.getElementById("grade").value;
+  const grade = document.querySelector('input[name="grade"]:checked').value;
   sendMessageToContentScript("OnlineLearningEvaluation", grade);
 });
 
