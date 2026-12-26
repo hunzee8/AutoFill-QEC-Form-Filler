@@ -48,35 +48,41 @@ function injectEvaluationScript(action, grade) {
     }
     baseOpts.options[1].selected = true;
     const selector = "#ctl00_ContentPlaceHolder2_q{VAR}_{OPTION}";
-    for (let i = 1; i <= 12; i++) {
+    for (let i = 1; i <= 8; i++) {
       const curr = selector.replace("{VAR}", i).replace("{OPTION}", option);
       document.querySelector(curr).click();
     }
+    // Open-ended answers: required, 100 characters maximum
+    document.querySelector("#ctl00_ContentPlaceHolder2_q9").value = "The lectures and practical examples made the topics easy to understand.";
+    document.querySelector("#ctl00_ContentPlaceHolder2_q10").value = "More practical examples and practice exercises would be helpful.";
+    document.querySelector("#ctl00_ContentPlaceHolder2_q11").value = option <= 2 ? "Yes" : "Maybe";
     document.querySelector("#ctl00_ContentPlaceHolder2_btnSave").click();
   }
 
   function TeacherEvaluation(option) {
-    const InstructorMessage = "Good";
-    const CourseMessage = "Good";
     const teacher = document.querySelector("#ctl00_ContentPlaceHolder2_ddlTeacher");
     const course = document.querySelector("#ctl00_ContentPlaceHolder2_ddlCourse");
-    if (teacher.length === 0) {
+    // Only the "---Select---" placeholder left
+    if (teacher.length <= 1) {
       console.log("Completed. Returning to home..");
       document.querySelector("#ctl00_ContentPlaceHolder2_linkBack").click();
       return;
     }
-    teacher.options[1].selected = true;
-    setTimeout(() => __doPostBack('ctl00$ContentPlaceHolder2$ddlTeacher', ''), 0);
-    try {
-      if (course.length <= 1) course.options[0].selected = true;
-    } catch {}
+    // First click: pick a teacher and let the page load the course. Click again to fill.
+    if (teacher.selectedIndex === 0 || course.length === 0) {
+      teacher.options[1].selected = true;
+      setTimeout(() => __doPostBack('ctl00$ContentPlaceHolder2$ddlTeacher', ''), 0);
+      return;
+    }
     const selector = "#ctl00_ContentPlaceHolder2_q{VAR}_{OPTION}";
-    for (let i = 1; i <= 16; i++) {
+    for (let i = 1; i <= 13; i++) {
       const curr = selector.replace("{VAR}", i).replace("{OPTION}", option);
       document.querySelector(curr).click();
     }
-    document.querySelector("#ctl00_ContentPlaceHolder2_q20").textContent = InstructorMessage;
-    document.querySelector("#ctl00_ContentPlaceHolder2_q21").textContent = CourseMessage;
+    // Open-ended answers: required, 100 characters maximum
+    document.querySelector("#ctl00_ContentPlaceHolder2_q14").value = "Explains concepts clearly and is well prepared for class.";
+    document.querySelector("#ctl00_ContentPlaceHolder2_q15").value = "Could include more real-world examples and class discussion.";
+    document.querySelector("#ctl00_ContentPlaceHolder2_q16").value = option <= 2 ? "Yes" : "Maybe";
     document.querySelector("#ctl00_ContentPlaceHolder2_btnSave").click();
   }
 
